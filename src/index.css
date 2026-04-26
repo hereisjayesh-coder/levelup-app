@@ -1,0 +1,135 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-textPrimary;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+
+  /* Smooth scrolling for all containers */
+  .smooth-scroll {
+    scroll-behavior: smooth;
+  }
+
+  /* Glass morphism card */
+  .card {
+    @apply bg-surface rounded-2xl shadow-card p-5 border border-border/50 backdrop-blur-sm;
+  }
+
+  .card-elevated {
+    @apply bg-surface2 rounded-2xl shadow-elevated p-5 border border-border backdrop-blur-sm;
+  }
+
+  .card-gradient {
+    @apply bg-gradient-to-br from-surface to-surface2 rounded-2xl shadow-elevated p-5 border border-border;
+  }
+
+  .btn {
+    @apply px-6 py-3 rounded-xl font-semibold transition-all duration-200 min-h-[48px] flex items-center justify-center gap-2 shadow-md hover:shadow-lg active:scale-95;
+  }
+
+  .btn-primary {
+    @apply btn bg-gradient-to-r from-[#60A5FA] to-[#60A5FA] text-white;
+  }
+
+  .btn-success {
+    @apply btn bg-gradient-to-r from-[#34D399] to-[#22D3EE] text-white;
+  }
+
+  .btn-warning {
+    @apply btn bg-gradient-to-r from-[#FBBF24] to-[#FB923C] text-white;
+  }
+
+  .btn-accent {
+    @apply btn bg-gradient-to-r from-[#A78BFA] to-[#F472B6] text-white;
+  }
+
+  /* Input styles with focus glow */
+  .input {
+    @apply bg-surface2 border border-border rounded-xl px-4 py-3 text-textPrimary placeholder:text-textSecondary focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all;
+  }
+
+  /* Progress bar with gradient */
+  .progress-bar {
+    @apply h-2.5 bg-surface2 rounded-full overflow-hidden border border-border/50;
+  }
+
+  .progress-fill {
+    @apply h-full bg-gradient-to-r from-[#60A5FA] via-[#A78BFA] to-[#F472B6] transition-all duration-500;
+  }
+}
+
+@layer utilities {
+
+  /* Custom animations */
+  @keyframes float-up {
+    0% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    100% {
+      opacity: 0;
+      transform: translateY(-30px);
+    }
+  }
+
+  .animate-float-up {
+    animation: float-up 1s ease-out forwards;
+  }
+
+  @keyframes pulse-glow {
+
+    0%,
+    100% {
+      box-shadow: 0 0 5px rgba(245, 127, 23, 0.5);
+    }
+
+    50% {
+      box-shadow: 0 0 20px rgba(245, 127, 23, 0.8);
+    }
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  /* Scrollbar styling */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 3px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 3px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
+  }
+}
